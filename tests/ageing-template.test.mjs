@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildReport,reportFilename} from '../lib/report-model.mjs';
+import {reportWorkbook} from '../lib/report-xlsx.mjs';
+import {openWorkbook,previewSheet} from '../lib/xlsx.mjs';
+test('Linen department layout, optional discount grouping and workbook totals', async()=>{
+ const date='2026-12-07';
+ const rows=['CORE PRODUCTS','KF - FLAT PRICE','50% OFF KF - MONTHLY','DISCOUNTED - 70% OFF','50% OFF','LADIES WEAR'].map((department,i)=>({department,ageBand:'Not Launched',category:'Linen',qty:i+1}));
+ const get=combine=>buildReport({stockSnapshots:[{date,rows}]},{category:'Linen',type:'stock',date,combine});
+ const r=get(true);
+ assert.equal(r.title,'Linen  Stock ageing As @ 7th December 2026');
+ assert.deepEqual(r.rows.map(x=>x.label),['Ladies Wear','50% OFF','50% OFF Monthly','KF Flat Price','Core']);
+ assert.equal(r.rows[1].total,9);
+ assert.equal(get(false).rows.length,6);
+ assert.equal(r.grandTotal,get(false).grandTotal);
+ assert.equal(reportFilename(r,'png'),'Linen Stock as at 7th December 2026.png');
+ const sheet=await previewSheet(await openWorkbook(reportWorkbook(r)),0);
+ assert.equal(sheet.at(-1).cells[9],21);
+ assert.equal(sheet.at(-1).cells[0],'Category total');
+});

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.data/
+.vercel/
+*.xlsx
+*.log
+
+# These tiny, explicitly fictional test workbooks are safe to commit.
+!tests/fixtures/*.xlsx
+*.csv
+*.xls
+*.xlsm
+*.zip

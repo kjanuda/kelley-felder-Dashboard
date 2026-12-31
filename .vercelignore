@@ -1,0 +1,15 @@
+.data/
+.env*
+!.env.example
+node_modules/
+.next/
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.zip
+*.log
+README.md
+UPDATE_NOTES.md
+TEST_RESULTS.md
+tests/
